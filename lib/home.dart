@@ -1,8 +1,8 @@
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:fruit/colors.dart';
-import 'package:fruit/customcard.dart';
+import 'package:fruit/constants/colors.dart';
+import 'package:fruit/customs/customcard.dart';
 import 'package:fruit/model/category.dart';
 
 class Home extends StatefulWidget {
@@ -23,30 +23,7 @@ class _HomeState extends State<Home> {
     CategoryModel(name: "Milk & egg", image: "assets/category/egg&cheese.png"),
     CategoryModel(name: "Beverages", image: "assets/category/Beverages.png"),
     CategoryModel(name: "Laundry", image: "assets/category/Laundry.png"),
-  ];
-
-  List<ProductModel> product = [
-    ProductModel(
-      image: "assets/category/banana.png",
-      name: "Banana",
-      rate: "4.8",
-      rateCount: "287",
-      price: "\$ 3.9",
-    ),
-    ProductModel(
-      image: "assets/category/paper.png",
-      name: "Pepper",
-      rate: "4.8",
-      rateCount: "287",
-      price: "\$ 2.9",
-    ),
-    ProductModel(
-      image: "assets/category/orange.png",
-      name: "Orange",
-      rate: "4.8",
-      rateCount: "287",
-      price: "\$ 3.9",
-    ),
+    CategoryModel(name: "Fruits", image: "assets/category/fruits.png"),
   ];
 
   List basketList = [];
@@ -85,6 +62,7 @@ class _HomeState extends State<Home> {
       body: Center(
         child: Column(
           children: [
+            SizedBox(height: 30),
             CarouselSlider.builder(
               itemCount: items.length,
               itemBuilder:
@@ -103,7 +81,7 @@ class _HomeState extends State<Home> {
                 enlargeFactor: 0.5,
               ),
             ),
-            SizedBox(height: 5),
+            SizedBox(height: 30),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceAround,
               children: [
@@ -121,7 +99,7 @@ class _HomeState extends State<Home> {
                 }),
               ],
             ),
-            SizedBox(height: 5),
+            SizedBox(height: 30),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 15.0),
               child: Row(
@@ -142,21 +120,22 @@ class _HomeState extends State<Home> {
                 ],
               ),
             ),
+
             SingleChildScrollView(
               scrollDirection: Axis.horizontal,
               child: Row(
                 children: [
-                  ...List.generate(product.length, (index) {
+                  ...List.generate(ProductModel.product.length, (index) {
                     return Customcard(
-                      image: product[index].image,
-                      name: product[index].name,
-                      rate: product[index].rate,
-                      rateCount: product[index].rateCount,
-                      price: product[index].price,
+                      image: ProductModel.product[index].image,
+                      name: ProductModel.product[index].name,
+                      rate: ProductModel.product[index].rate,
+                      rateCount: ProductModel.product[index].rateCount,
+                      price: ProductModel.product[index].price,
                       onTap: () {
-                        toggleSelect(product[index]);
+                        toggleSelect(ProductModel.product[index]);
                       },
-                      icon: isSelected(product[index])
+                      icon: isSelected(ProductModel.product[index])
                           ? Icons.close
                           : Icons.add,
                     );
@@ -164,7 +143,7 @@ class _HomeState extends State<Home> {
                 ],
               ),
             ),
-
+            SizedBox(height: 30),
             Container(
               width: 405,
               height: 60,
@@ -217,10 +196,3 @@ class _HomeState extends State<Home> {
     );
   }
 }
-// CircleAvatar(
-//                       radius: 22,
-//                       child: Image.asset(
-//                         "assets/category/paper.png",
-//                         width: 70,
-//                       ),
-//                     ),
